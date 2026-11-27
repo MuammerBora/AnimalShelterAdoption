@@ -1,2 +1,2 @@
-# fee308-animal-shelter-adoption
-FEE308 Data Mining project: Shelter intake to adoption prediction
+# ANIMAL SHELTER ADOPTION
+FEE38 Data Mining project: Shelter intake to adoption prediction
