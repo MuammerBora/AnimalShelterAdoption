@@ -1,0 +1,170 @@
+"""
+Data loading, intake-outcome matching and feature engineering
+for the PawPredict project (Austin Animal Center data).
+
+Both team members import this module, so Logistic Regression and the
+Decision Tree are trained on exactly the same rows and features.
+
+Usage:
+    from src.data import build_dataset, FEATURES
+    df = build_dataset()           # one row per shelter visit
+    X, y, groups = df[FEATURES], df["adopted"], df["animal_id"]
+"""
+
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+# ---------------------------------------------------------------------------
+# Paths and constants
+# ---------------------------------------------------------------------------
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
+RAW_DIR = PROJECT_ROOT / "data" / "raw"
+INTAKES_CSV = RAW_DIR / "Austin_Animal_Center_Intakes.csv"
+OUTCOMES_CSV = RAW_DIR / "Austin_Animal_Center_Outcomes.csv"
+
+DATETIME_FORMAT = "%m/%d/%Y %I:%M:%S %p"   # e.g. 01/03/2019 04:19:00 PM
+POSITIVE_OUTCOMES = ["Adoption", "Rto-Adopt"]  # target = 1
+RANDOM_STATE = 42
+
+# Model inputs, grouped by type (matches the proposal: 5 + 7 + 3 = 15)
+NUMERIC_FEATURES = ["age_days", "intake_year", "intake_month",
+                    "intake_day", "intake_hour"]
+CATEGORICAL_FEATURES = ["animal_type", "breed", "primary_color",
+                        "intake_type", "intake_condition", "gender",
+                        "intake_dayofweek"]
+BINARY_FEATURES = ["is_neutered", "is_mixed_breed", "has_name"]
+FEATURES = NUMERIC_FEATURES + CATEGORICAL_FEATURES + BINARY_FEATURES
+
+TARGET = "adopted"
+GROUP = "animal_id"
+
+
+# ---------------------------------------------------------------------------
+# 1. Loading
+# ---------------------------------------------------------------------------
+def load_raw():
+    """Read both CSV files, drop exact duplicate rows, parse the timestamps."""
+    if not INTAKES_CSV.exists() or not OUTCOMES_CSV.exists():
+        raise FileNotFoundError(
+            f"CSV files not found in {RAW_DIR}. Download the dataset from "
+            "https://www.kaggle.com/datasets/jackdaoud/animal-shelter-analytics "
+            "and put the two CSV files into data/raw/ (see README)."
+        )
+    intakes = pd.read_csv(INTAKES_CSV).drop_duplicates()
+    outcomes = pd.read_csv(OUTCOMES_CSV).drop_duplicates()
+
+    intakes["intake_dt"] = pd.to_datetime(intakes["DateTime"], format=DATETIME_FORMAT)
+    outcomes["outcome_dt"] = pd.to_datetime(outcomes["DateTime"], format=DATETIME_FORMAT)
+    return intakes, outcomes
+
+
+# ---------------------------------------------------------------------------
+# 2. Chronological matching: every intake gets the first outcome after it
+# ---------------------------------------------------------------------------
+def match_visits(intakes, outcomes):
+    """
+    One animal can enter the shelter several times, so a plain merge on
+    Animal ID would pair visits wrongly. For each intake we take the first
+    outcome of the same animal that happens at or after the intake time.
+    If that outcome comes after the animal's NEXT intake, it belongs to the
+    next visit, so the current visit is left without an outcome (dropped).
+    """
+    intakes = intakes.sort_values(["Animal ID", "intake_dt"]).copy()
+    intakes["next_intake_dt"] = intakes.groupby("Animal ID")["intake_dt"].shift(-1)
+
+    outcomes = outcomes.dropna(subset=["Outcome Type"])
+    outcomes = outcomes[["Animal ID", "outcome_dt", "Outcome Type"]]
+
+    visits = pd.merge_asof(
+        intakes.sort_values("intake_dt"),
+        outcomes.sort_values("outcome_dt"),
+        left_on="intake_dt", right_on="outcome_dt",
+        by="Animal ID", direction="forward",
+    )
+    wrong_visit = visits["next_intake_dt"].notna() & (visits["outcome_dt"] > visits["next_intake_dt"])
+    visits.loc[wrong_visit, ["outcome_dt", "Outcome Type"]] = np.nan
+    return visits
+
+
+# ---------------------------------------------------------------------------
+# 3. Feature engineering (only information known at intake time)
+# ---------------------------------------------------------------------------
+_AGE_UNIT_DAYS = {"day": 1, "week": 7, "month": 30.44, "year": 365.25}
+
+
+def age_to_days(text):
+    """'2 years' -> 730.5, '3 weeks' -> 21, invalid or negative -> NaN."""
+    if not isinstance(text, str):
+        return np.nan
+    parts = text.split()
+    if len(parts) != 2:
+        return np.nan
+    number, unit = parts
+    unit = unit.rstrip("s")
+    try:
+        days = float(number) * _AGE_UNIT_DAYS[unit]
+    except (ValueError, KeyError):
+        return np.nan
+    return days if days >= 0 else np.nan
+
+
+def add_features(visits):
+    df = pd.DataFrame(index=visits.index)
+    df[GROUP] = visits["Animal ID"]
+
+    # numeric
+    df["age_days"] = visits["Age upon Intake"].map(age_to_days)
+    df["intake_year"] = visits["intake_dt"].dt.year
+    df["intake_month"] = visits["intake_dt"].dt.month
+    df["intake_day"] = visits["intake_dt"].dt.day
+    df["intake_hour"] = visits["intake_dt"].dt.hour
+
+    # categorical
+    df["animal_type"] = visits["Animal Type"]
+    breed = visits["Breed"].str.replace(" Mix", "", regex=False)
+    df["breed"] = breed.str.split("/").str[0].str.strip()
+    df["primary_color"] = visits["Color"].str.split("/").str[0].str.strip()
+    df["intake_type"] = visits["Intake Type"]
+    df["intake_condition"] = visits["Intake Condition"]
+    sex = visits["Sex upon Intake"].fillna("Unknown")
+    df["gender"] = np.select([sex.str.contains("Female"), sex.str.contains("Male")],
+                             ["Female", "Male"], default="Unknown")
+    df["intake_dayofweek"] = visits["intake_dt"].dt.day_name()
+
+    # binary (NaN = unknown, imputed later inside the pipeline)
+    df["is_neutered"] = np.select(
+        [sex.str.contains("Neutered|Spayed"), sex.str.contains("Intact")],
+        [1.0, 0.0], default=np.nan)
+    df["is_mixed_breed"] = visits["Breed"].str.contains("Mix|/", regex=True).astype(int)
+    df["has_name"] = visits["Name"].notna().astype(int)  # name from the INTAKE record
+
+    # target and the column we must never use as input (kept for EDA only)
+    df["outcome_type"] = visits["Outcome Type"]
+    df[TARGET] = visits["Outcome Type"].isin(POSITIVE_OUTCOMES).astype(int)
+    return df
+
+
+# ---------------------------------------------------------------------------
+# 4. Everything together
+# ---------------------------------------------------------------------------
+def build_dataset(verbose=True):
+    """Return one row per shelter visit that has a known outcome."""
+    intakes, outcomes = load_raw()
+    visits = match_visits(intakes, outcomes)
+    df = add_features(visits)
+    n_all = len(df)
+    df = df[df["outcome_type"].notna()].reset_index(drop=True)
+    if verbose:
+        share = df[TARGET].mean()
+        print(f"Intake records: {n_all:,} | with known outcome: {len(df):,} | "
+              f"adopted: {df[TARGET].sum():,} ({share:.1%}) | "
+              f"not adopted: {(1 - df[TARGET]).sum():,} ({1 - share:.1%})")
+    return df
+
+
+if __name__ == "__main__":
+    data = build_dataset()
+    print(data[FEATURES].head())
+    print(data[FEATURES].isna().sum())
