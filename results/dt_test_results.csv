@@ -1,0 +1,3 @@
+model,accuracy,precision,recall,f1,roc_auc
+Baseline (majority),0.549,0.0,0.0,0.0,0.5
+Decision tree (tuned),0.706,0.629,0.846,0.722,0.784
