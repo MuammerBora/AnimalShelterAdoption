@@ -138,7 +138,11 @@ def add_features(visits):
         [sex.str.contains("Neutered|Spayed"), sex.str.contains("Intact")],
         [1.0, 0.0], default=np.nan)
     df["is_mixed_breed"] = visits["Breed"].str.contains("Mix|/", regex=True).astype(int)
-    df["has_name"] = visits["Name"].notna().astype(int)  # name from the INTAKE record
+    # Names starting with "*" are given by shelter staff during the stay, so they
+    # are not reliably known at intake (leakage risk, see EDA notebook).
+    # has_name = 1 only for a name the animal arrived with.
+    name = visits["Name"].fillna("")
+    df["has_name"] = ((name != "") & ~name.str.startswith("*")).astype(int)
 
     # target and the column we must never use as input (kept for EDA only)
     df["outcome_type"] = visits["Outcome Type"]
