@@ -14,8 +14,10 @@ Data Mining (FEE308) final project, team **PawPredict**
 ```
 data/raw/        <- put the Kaggle CSV files here (not included in the repo)
 src/data.py      <- loading, intake-outcome matching, feature engineering (shared)
-notebooks/       <- numbered Jupyter notebooks of each member
-report/          <- proposal and final report (PDF)
+src/preprocessing.py  <- shared preprocessing pipeline (fitted inside each CV fold)
+notebooks/       <- numbered Jupyter notebooks (see below)
+results/         <- saved CV and test results (CSV), produced by the notebooks
+report/          <- proposal, final report (PDF) and figures
 video/           <- presentation video (.mp4)
 ```
 
@@ -30,7 +32,14 @@ video/           <- presentation video (.mp4)
 2. Download the dataset from Kaggle: <https://www.kaggle.com/datasets/jackdaoud/animal-shelter-analytics>
    and copy `Austin_Animal_Center_Intakes.csv` and `Austin_Animal_Center_Outcomes.csv` into `data/raw/`.
 3. Check the data pipeline: `python -m src.data`
-4. Run the notebooks in `notebooks/` in numerical order.
+4. Run the notebooks in `notebooks/` in numerical order:
+
+| # | Notebook | Author |
+|---|---|---|
+| 1 | Exploratory data analysis | Muammer Bora Dalçık |
+| 2 | Decision tree (baseline, tuning, test evaluation) | Muammer Bora Dalçık |
+| 3 | Logistic regression | Hayrunnisa Gökduman |
+| 4 | Model comparison (reads `results/`) | Muammer Bora Dalçık |
 
 All random steps use `random_state = 42`.
 
