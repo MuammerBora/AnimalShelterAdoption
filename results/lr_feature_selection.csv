@@ -1,0 +1,161 @@
+Feature,Selected,Status
+num__age_days,True,Selected
+num__intake_year,True,Selected
+num__intake_month,True,Selected
+num__intake_day,True,Selected
+num__intake_hour,True,Selected
+cat__animal_type_Bird,True,Selected
+cat__animal_type_Cat,False,Removed
+cat__animal_type_Dog,True,Selected
+cat__animal_type_Other,False,Removed
+cat__animal_type_infrequent_sklearn,False,Removed
+cat__breed_Alaskan Husky,True,Selected
+cat__breed_American Bulldog,False,Removed
+cat__breed_American Pit Bull Terrier,True,Selected
+cat__breed_American Shorthair,True,Selected
+cat__breed_American Staffordshire Terrier,True,Selected
+cat__breed_Anatol Shepherd,False,Removed
+cat__breed_Australian Cattle Dog,True,Selected
+cat__breed_Australian Kelpie,True,Selected
+cat__breed_Australian Shepherd,False,Removed
+cat__breed_Basset Hound,False,Removed
+cat__breed_Bat,True,Selected
+cat__breed_Beagle,False,Removed
+cat__breed_Belgian Malinois,False,Removed
+cat__breed_Black,True,Selected
+cat__breed_Black Mouth Cur,True,Selected
+cat__breed_Blue Lacy,True,Selected
+cat__breed_Border Collie,True,Selected
+cat__breed_Border Terrier,False,Removed
+cat__breed_Boston Terrier,True,Selected
+cat__breed_Boxer,True,Selected
+cat__breed_Bull Terrier,True,Selected
+cat__breed_Cairn Terrier,True,Selected
+cat__breed_Cardigan Welsh Corgi,True,Selected
+cat__breed_Carolina Dog,False,Removed
+cat__breed_Catahoula,True,Selected
+cat__breed_Chicken,True,Selected
+cat__breed_Chihuahua Longhair,True,Selected
+cat__breed_Chihuahua Shorthair,True,Selected
+cat__breed_Chinese Sharpei,False,Removed
+cat__breed_Chow Chow,False,Removed
+cat__breed_Cocker Spaniel,True,Selected
+cat__breed_Collie Smooth,False,Removed
+cat__breed_Dachshund,True,Selected
+cat__breed_Dachshund Longhair,False,Removed
+cat__breed_Dachshund Wirehair,False,Removed
+cat__breed_Doberman Pinsch,True,Selected
+cat__breed_Domestic Longhair,True,Selected
+cat__breed_Domestic Medium Hair,True,Selected
+cat__breed_Domestic Shorthair,True,Selected
+cat__breed_English Bulldog,True,Selected
+cat__breed_Flat Coat Retriever,False,Removed
+cat__breed_Fox,False,Removed
+cat__breed_German Shepherd,True,Selected
+cat__breed_Golden Retriever,True,Selected
+cat__breed_Great Dane,True,Selected
+cat__breed_Great Pyrenees,True,Selected
+cat__breed_Guinea Pig,True,Selected
+cat__breed_Jack Russell Terrier,True,Selected
+cat__breed_Labrador Retriever,True,Selected
+cat__breed_Lhasa Apso,True,Selected
+cat__breed_Maine Coon,False,Removed
+cat__breed_Maltese,True,Selected
+cat__breed_Manchester Terrier,True,Selected
+cat__breed_Manx,False,Removed
+cat__breed_Mastiff,False,Removed
+cat__breed_Miniature Pinscher,True,Selected
+cat__breed_Miniature Poodle,True,Selected
+cat__breed_Miniature Schnauzer,False,Removed
+cat__breed_Norfolk Terrier,False,Removed
+cat__breed_Opossum,False,Removed
+cat__breed_Pekingese,True,Selected
+cat__breed_Pembroke Welsh Corgi,False,Removed
+cat__breed_Pit Bull,True,Selected
+cat__breed_Plott Hound,True,Selected
+cat__breed_Pointer,True,Selected
+cat__breed_Pomeranian,True,Selected
+cat__breed_Pug,True,Selected
+cat__breed_Queensland Heeler,True,Selected
+cat__breed_Rabbit Sh,False,Removed
+cat__breed_Raccoon,False,Removed
+cat__breed_Rat Terrier,True,Selected
+cat__breed_Rhod Ridgeback,False,Removed
+cat__breed_Rottweiler,True,Selected
+cat__breed_Shih Tzu,True,Selected
+cat__breed_Siamese,False,Removed
+cat__breed_Siberian Husky,True,Selected
+cat__breed_Skunk,False,Removed
+cat__breed_Snowshoe,False,Removed
+cat__breed_Squirrel,False,Removed
+cat__breed_Staffordshire,True,Selected
+cat__breed_Toy Poodle,False,Removed
+cat__breed_Wire Hair Fox Terrier,False,Removed
+cat__breed_Yorkshire Terrier,True,Selected
+cat__breed_infrequent_sklearn,True,Selected
+cat__primary_color_Black,False,Removed
+cat__primary_color_Black Brindle,True,Selected
+cat__primary_color_Black Smoke,True,Selected
+cat__primary_color_Black Tabby,True,Selected
+cat__primary_color_Blue,True,Selected
+cat__primary_color_Blue Merle,False,Removed
+cat__primary_color_Blue Tabby,True,Selected
+cat__primary_color_Blue Tick,True,Selected
+cat__primary_color_Brown,True,Selected
+cat__primary_color_Brown Brindle,True,Selected
+cat__primary_color_Brown Merle,False,Removed
+cat__primary_color_Brown Tabby,True,Selected
+cat__primary_color_Buff,False,Removed
+cat__primary_color_Calico,True,Selected
+cat__primary_color_Chocolate,True,Selected
+cat__primary_color_Cream,True,Selected
+cat__primary_color_Cream Tabby,True,Selected
+cat__primary_color_Fawn,False,Removed
+cat__primary_color_Flame Point,True,Selected
+cat__primary_color_Gold,True,Selected
+cat__primary_color_Gray,True,Selected
+cat__primary_color_Gray Tabby,True,Selected
+cat__primary_color_Lilac Point,True,Selected
+cat__primary_color_Lynx Point,False,Removed
+cat__primary_color_Orange,True,Selected
+cat__primary_color_Orange Tabby,True,Selected
+cat__primary_color_Red,True,Selected
+cat__primary_color_Red Merle,False,Removed
+cat__primary_color_Red Tick,False,Removed
+cat__primary_color_Sable,True,Selected
+cat__primary_color_Seal Point,True,Selected
+cat__primary_color_Silver,False,Removed
+cat__primary_color_Tan,True,Selected
+cat__primary_color_Torbie,True,Selected
+cat__primary_color_Tortie,True,Selected
+cat__primary_color_Tortie Point,False,Removed
+cat__primary_color_Tricolor,True,Selected
+cat__primary_color_White,True,Selected
+cat__primary_color_Yellow,True,Selected
+cat__primary_color_infrequent_sklearn,True,Selected
+cat__intake_type_Abandoned,False,Removed
+cat__intake_type_Euthanasia Request,True,Selected
+cat__intake_type_Owner Surrender,True,Selected
+cat__intake_type_Public Assist,True,Selected
+cat__intake_type_Stray,False,Removed
+cat__intake_type_Wildlife,True,Selected
+cat__intake_condition_Aged,True,Selected
+cat__intake_condition_Injured,True,Selected
+cat__intake_condition_Normal,True,Selected
+cat__intake_condition_Nursing,True,Selected
+cat__intake_condition_Other,False,Removed
+cat__intake_condition_Sick,True,Selected
+cat__intake_condition_infrequent_sklearn,False,Removed
+cat__gender_Female,False,Removed
+cat__gender_Male,True,Selected
+cat__gender_Unknown,True,Selected
+cat__intake_dayofweek_Friday,True,Selected
+cat__intake_dayofweek_Monday,True,Selected
+cat__intake_dayofweek_Saturday,True,Selected
+cat__intake_dayofweek_Sunday,True,Selected
+cat__intake_dayofweek_Thursday,True,Selected
+cat__intake_dayofweek_Tuesday,True,Selected
+cat__intake_dayofweek_Wednesday,False,Removed
+bin__is_neutered,True,Selected
+bin__is_mixed_breed,True,Selected
+bin__has_name,True,Selected

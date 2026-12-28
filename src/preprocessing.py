@@ -12,21 +12,21 @@ from sklearn.preprocessing import OneHotEncoder, StandardScaler
 
 from src.data import NUMERIC_FEATURES, CATEGORICAL_FEATURES, BINARY_FEATURES
 
-MIN_CATEGORY_COUNT = 100  # nadir kategori sınırı
+MIN_CATEGORY_COUNT = 100  # rare category limit
 
 
 def make_preprocessor(scale=False):
-    numeric_steps = [("impute", SimpleImputer(strategy="median"))]  # boşlar -> medyan
+    numeric_steps = [("impute", SimpleImputer(strategy="median"))]  # missing -> median
     if scale:
-        numeric_steps.append(("scale", StandardScaler()))  # ortalama 0, std 1
+        numeric_steps.append(("scale", StandardScaler()))  # mean 0, sd 1
 
     categorical = Pipeline([
-        ("impute", SimpleImputer(strategy="most_frequent")),  # boşlar -> en sık değer
-        ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist",  # yeni kategori -> "infrequent"
-                                 min_frequency=MIN_CATEGORY_COUNT,      # nadirleri grupla
+        ("impute", SimpleImputer(strategy="most_frequent")),  # missing -> most frequent
+        ("onehot", OneHotEncoder(handle_unknown="infrequent_if_exist",  # unseen -> infrequent
+                                 min_frequency=MIN_CATEGORY_COUNT,      # group rare ones
                                  sparse_output=False)),
     ])
-    binary = SimpleImputer(strategy="most_frequent")  # 0/1 boşları doldur
+    binary = SimpleImputer(strategy="most_frequent")  # missing 0/1 values
 
     return ColumnTransformer([
         ("num", Pipeline(numeric_steps), NUMERIC_FEATURES),

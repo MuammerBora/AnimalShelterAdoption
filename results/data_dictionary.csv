@@ -1,0 +1,19 @@
+Variable,Description,Type,Unit / Categories,Missing (%),Role
+animal_id,Unique identifier of the animal,Text,Animal identifier,0.0,Identifier - Grouping
+age_days,Age of the animal at intake,Numeric,Days,0.0057,Feature
+intake_year,Year of intake,Numeric,Year,0.0,Feature
+intake_month,Month of intake,Numeric,1-12,0.0,Feature
+intake_day,Day of intake,Numeric,1-31,0.0,Feature
+intake_hour,Hour of intake,Numeric,0-23,0.0,Feature
+animal_type,Species or type of animal,Categorical,"Dog, Cat, Bird, Livestock, Other",0.0,Feature
+breed,Primary breed of the animal,Categorical,Breed categories,0.0,Feature
+primary_color,Primary color of the animal,Categorical,Color categories,0.0,Feature
+intake_type,Reason for entering the shelter,Categorical,"Stray, Owner Surrender, etc.",0.0,Feature
+intake_condition,Condition of animal at intake,Categorical,"Normal, Sick, Injured, etc.",0.0,Feature
+gender,Gender of the animal,Categorical,"Male, Female, Unknown",0.0,Feature
+intake_dayofweek,Day of the week at intake,Categorical,Monday-Sunday,0.0,Feature
+is_neutered,Neutering status at intake,Binary,"0 = No, 1 = Yes",8.145,Feature
+is_mixed_breed,Whether the animal is mixed breed,Binary,"0 = No, 1 = Yes",0.0,Feature
+has_name,Whether the animal had a name at intake,Binary,"0 = No, 1 = Yes",0.0,Feature
+outcome_type,Final outcome of the shelter visit,Categorical,"Adoption, Transfer, etc.",0.0,Excluded - Target Leakage
+adopted,Binary adoption outcome,Binary,"0 = Not Adopted, 1 = Adopted",0.0,Target

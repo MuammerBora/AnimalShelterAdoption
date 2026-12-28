@@ -1,0 +1,5 @@
+Metric,Best_Model,Feature_Subset,Score
+macro_f1_mean,Random Forest,Full Features,0.7163325529283584
+balanced_accuracy_mean,Random Forest,Full Features,0.7185578373571865
+roc_auc_mean,Random Forest,Selected Features,0.792786224951574
+average_precision_mean,Random Forest,Selected Features,0.7329138350000014

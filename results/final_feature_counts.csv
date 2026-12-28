@@ -1,0 +1,6 @@
+Model,Original_Features,Encoded_Features,Features_Used,Feature_Reduction_Percent
+Random Forest,15,160,160,0.0
+Extra Trees,15,160,160,0.0
+Logistic Regression,15,160,110,31.25
+Gaussian Naive Bayes,15,160,110,31.25
+DummyClassifier,15,160,160,0.0

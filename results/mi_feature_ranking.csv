@@ -1,0 +1,161 @@
+column,mutual_information,selected
+gender_Unknown,0.045297652702374944,True
+age_days,0.039427509335955874,True
+intake_type_Wildlife,0.024072404237934913,True
+animal_type_Other,0.01877976759982666,True
+intake_type_Owner Surrender,0.01693992548093831,True
+breed_Bat,0.016005791116360885,True
+intake_type_Public Assist,0.014323867329216873,True
+intake_condition_Normal,0.012277240615999843,True
+intake_condition_Sick,0.007168781563508621,True
+intake_hour,0.005375373828228726,True
+gender_Female,0.004906938051410348,True
+breed_Raccoon,0.004652461012227924,True
+intake_year,0.0038816481638232828,True
+intake_condition_Injured,0.0034465122996043124,True
+primary_color_Gray,0.0024007070469041457,True
+animal_type_Dog,0.0022742767256338503,True
+primary_color_Brown,0.0020398816195523056,True
+breed_Opossum,0.0017083103860508174,True
+breed_Shih Tzu,0.0013836435667405333,True
+intake_condition_Nursing,0.0013131722972737903,True
+is_neutered,0.0011145196571019644,True
+is_mixed_breed,0.0010932556392262704,True
+gender_Male,0.0010027612004362418,True
+breed_Labrador Retriever,0.000991706708600243,True
+breed_Skunk,0.0009692573041311121,True
+intake_month,0.0009415239459345248,True
+intake_type_Euthanasia Request,0.0007653812038813756,True
+breed_Squirrel,0.0006764248943835535,True
+breed_Fox,0.0006642277982461418,True
+breed_Australian Cattle Dog,0.0006044436641234469,True
+breed_Lhasa Apso,0.00048759048389072153,True
+breed_German Shepherd,0.00047698701842247004,True
+has_name,0.0004263850415794357,True
+intake_condition_Aged,0.0003949585602346312,True
+breed_Pointer,0.0003907355726490303,True
+intake_day,0.00038623730408931384,True
+primary_color_Tan,0.00037796939256427853,True
+primary_color_Orange,0.0003543390903431678,True
+breed_Pit Bull,0.00035400196990648114,True
+breed_Pug,0.0003324774157918301,True
+breed_Black Mouth Cur,0.0003091040180946917,False
+breed_Guinea Pig,0.0002654549096878433,False
+breed_Boston Terrier,0.00025921664128432127,False
+breed_Border Collie,0.0002515220402247477,False
+breed_Pomeranian,0.00021788985891845,False
+primary_color_Gray Tabby,0.0002118533931272865,False
+breed_Pekingese,0.00020911583191610388,False
+breed_Chihuahua Shorthair,0.00019216945239244887,False
+breed_Plott Hound,0.00018450844264138871,False
+breed_Blue Lacy,0.00018145237142584616,False
+primary_color_Blue Tabby,0.00017511264550383598,False
+breed_Dachshund,0.00016214494655032025,False
+breed_Cocker Spaniel,0.00016128898131223882,False
+breed_Catahoula,0.00015851069537344345,False
+breed_Staffordshire,0.0001577528622333825,False
+primary_color_Blue Tick,0.00015394041824179274,False
+primary_color_Brown Brindle,0.00013619085335885017,False
+animal_type_Cat,0.00012589965564652195,False
+animal_type_Bird,0.00012511885091106255,False
+primary_color_Torbie,0.0001250725478779205,False
+breed_Anatol Shepherd,0.000123136378286072,False
+breed_Rabbit Sh,0.00012125754250982747,False
+breed_Cairn Terrier,0.00011765221848548425,False
+breed_Australian Kelpie,0.00011663728433284129,False
+breed_Domestic Medium Hair,0.00011248898375282312,False
+breed_Jack Russell Terrier,0.00010706252278092077,False
+breed_Miniature Pinscher,0.00010644925812790251,False
+breed_Black,0.00010636673581089669,False
+primary_color_Black,0.00010467275414083321,False
+primary_color_Black Smoke,0.00010049316748633134,False
+breed_Domestic Longhair,9.653529268922878e-05,False
+primary_color_Calico,9.353135155622944e-05,False
+breed_Miniature Poodle,9.090217073958601e-05,False
+breed_Queensland Heeler,8.913359165093736e-05,False
+primary_color_Sable,8.147226651261316e-05,False
+breed_Doberman Pinsch,7.953563433706155e-05,False
+breed_Manchester Terrier,7.188400940883822e-05,False
+primary_color_Tricolor,7.13443945169756e-05,False
+breed_Border Terrier,7.058955009512074e-05,False
+breed_Chow Chow,6.579075438499244e-05,False
+breed_Maltese,6.376047298095773e-05,False
+breed_English Bulldog,6.290671571100451e-05,False
+primary_color_Black Tabby,5.705148612740983e-05,False
+primary_color_Flame Point,5.477975833448074e-05,False
+breed_Cardigan Welsh Corgi,5.352275126825189e-05,False
+breed_Dachshund Wirehair,5.291664641965833e-05,False
+breed_Chihuahua Longhair,4.8395875274073394e-05,False
+intake_dayofweek_Saturday,4.710012747083381e-05,False
+primary_color_Gold,4.6773341580823476e-05,False
+breed_Wire Hair Fox Terrier,4.5665124821701875e-05,False
+primary_color_Tortie Point,4.506836323013444e-05,False
+primary_color_Lynx Point,4.379128339115565e-05,False
+primary_color_Silver,3.916101534346284e-05,False
+breed_Siamese,3.867624078045251e-05,False
+breed_Norfolk Terrier,3.7293970167022114e-05,False
+breed_Great Dane,3.570843756425281e-05,False
+intake_dayofweek_Tuesday,3.568932195227581e-05,False
+intake_condition_infrequent_sklearn,3.366333735550179e-05,False
+primary_color_Blue,3.14239265080396e-05,False
+breed_Boxer,3.120667634405258e-05,False
+breed_Australian Shepherd,2.9218258771529504e-05,False
+breed_Flat Coat Retriever,2.8938968788367724e-05,False
+primary_color_Brown Merle,2.8608608554910736e-05,False
+intake_type_Abandoned,2.746264153343468e-05,False
+breed_Bull Terrier,2.7203033211766186e-05,False
+primary_color_Red Tick,2.6425604093513987e-05,False
+primary_color_Black Brindle,2.5715215138359324e-05,False
+breed_Toy Poodle,2.5616604289999123e-05,False
+breed_Yorkshire Terrier,2.4641992628703785e-05,False
+breed_Collie Smooth,2.4282596375103417e-05,False
+intake_condition_Other,2.290192299662843e-05,False
+primary_color_Yellow,2.1613944618741054e-05,False
+primary_color_White,2.1116487412570217e-05,False
+intake_dayofweek_Friday,2.073360002399771e-05,False
+breed_American Shorthair,1.8613732264510102e-05,False
+breed_Miniature Schnauzer,1.838950249913318e-05,False
+primary_color_Chocolate,1.8255783510848222e-05,False
+breed_Siberian Husky,1.7791352473640193e-05,False
+primary_color_Cream Tabby,1.7487350931509604e-05,False
+breed_Pembroke Welsh Corgi,1.644077125550255e-05,False
+intake_dayofweek_Sunday,1.5083070399518617e-05,False
+breed_Golden Retriever,1.4798477947332647e-05,False
+intake_type_Stray,1.4100626005542072e-05,False
+breed_Maine Coon,1.3213774636387787e-05,False
+breed_Snowshoe,1.310705596510326e-05,False
+breed_infrequent_sklearn,1.170506137923577e-05,False
+primary_color_Orange Tabby,1.070510836709282e-05,False
+breed_American Bulldog,1.0668191850953662e-05,False
+breed_Chicken,1.0046424979192128e-05,False
+breed_Beagle,9.811432147059651e-06,False
+breed_Dachshund Longhair,9.583882824873609e-06,False
+primary_color_Brown Tabby,9.29444732711282e-06,False
+primary_color_Tortie,8.969984292041266e-06,False
+breed_Rat Terrier,7.230165472545819e-06,False
+breed_Alaskan Husky,6.825743059495244e-06,False
+primary_color_Lilac Point,6.691927193873837e-06,False
+breed_Carolina Dog,6.4987262394598094e-06,False
+breed_Domestic Shorthair,5.9202207498554316e-06,False
+breed_American Staffordshire Terrier,5.5873483670448865e-06,False
+primary_color_Red,5.53722928098993e-06,False
+breed_Manx,5.193035962525183e-06,False
+breed_Rottweiler,5.164097697529096e-06,False
+breed_Mastiff,4.331948461607643e-06,False
+intake_dayofweek_Thursday,3.9883256312822635e-06,False
+breed_Basset Hound,2.992444469256811e-06,False
+primary_color_Blue Merle,2.8607499268206577e-06,False
+intake_dayofweek_Wednesday,2.531273525951949e-06,False
+breed_Great Pyrenees,1.9559796260691653e-06,False
+intake_dayofweek_Monday,1.70620377248909e-06,False
+primary_color_Red Merle,1.4862230565989946e-06,False
+breed_American Pit Bull Terrier,1.0514649807311788e-06,False
+primary_color_infrequent_sklearn,3.5759291773865276e-07,False
+breed_Rhod Ridgeback,3.3901852770565344e-07,False
+primary_color_Buff,2.3129373536573405e-07,False
+breed_Chinese Sharpei,1.9907852856666797e-07,False
+primary_color_Seal Point,1.9131462255725373e-07,False
+primary_color_Cream,1.5177184670492339e-07,False
+animal_type_infrequent_sklearn,1.3925678789023389e-07,False
+breed_Belgian Malinois,3.530374433069472e-08,False
+primary_color_Fawn,5.388934101041576e-09,False

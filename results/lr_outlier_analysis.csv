@@ -1,0 +1,6 @@
+Feature,Q1,Q3,IQR,Lower_Bound,Upper_Bound,Outlier_Count,Outlier_Percentage
+age_days,60.88,730.5,669.62,-943.5500000000001,1734.93,14083,14.31926792069141
+intake_year,2015.0,2018.0,3.0,2010.5,2022.5,0,0.0
+intake_month,4.0,9.0,5.0,-3.5,16.5,0,0.0
+intake_day,8.0,23.0,15.0,-14.5,45.5,0,0.0
+intake_hour,11.0,16.0,5.0,3.5,23.5,593,0.6029057413300527

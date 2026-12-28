@@ -1,0 +1,25 @@
+Source,Variable,Description,Type,Unit / Categories,Missing (%),Role
+Intakes,Animal ID,Unique identifier of the animal,Text,Identifier,0.0,Identifier - Matching and Grouping
+Intakes,Name,Recorded name of the animal,Text,Animal name,31.4623,Feature Source - Raw Text Excluded
+Intakes,DateTime,Date and time of the shelter event,DateTime,Date and time,0.0,Feature Source
+Intakes,MonthYear,Month and year of the shelter event,DateTime,Month and year,0.0,Excluded - Redundant
+Intakes,Found Location,Location where the animal was found,Text,Address or location,0.0,Excluded - Location Information
+Intakes,Intake Type,Reason for shelter admission,Categorical,"Stray, Owner Surrender, etc.",0.0,Feature Source
+Intakes,Intake Condition,Animal condition at admission,Categorical,"Normal, Sick, Injured, etc.",0.0,Feature Source
+Intakes,Animal Type,Species or animal category,Categorical,"Dog, Cat, Bird, Livestock, Other",0.0,Feature Source
+Intakes,Sex upon Intake,Sex and reproductive status at intake,Categorical,"Intact, Neutered, Spayed, Unknown",0.0008,Feature Source
+Intakes,Age upon Intake,Animal age at admission,Text,"Days, weeks, months, years",0.0,Feature Source
+Intakes,Breed,Recorded animal breed,Categorical,Breed categories,0.0,Feature Source
+Intakes,Color,Recorded animal color,Categorical,Color categories,0.0,Feature Source
+Outcomes,Animal ID,Unique identifier of the animal,Text,Identifier,0.0,Identifier - Matching and Grouping
+Outcomes,Name,Recorded name of the animal,Text,Animal name,31.3476,Excluded - Not Used / Potential Leakage
+Outcomes,DateTime,Date and time of the shelter event,DateTime,Date and time,0.0,Visit Matching - Excluded from Features
+Outcomes,MonthYear,Month and year of the shelter event,DateTime,Month and year,0.0,Excluded - Not Used / Potential Leakage
+Outcomes,Date of Birth,Recorded birth date,Date,Calendar date,0.0,Excluded - Not Used / Potential Leakage
+Outcomes,Outcome Type,Final outcome of the shelter visit,Categorical,"Adoption, Transfer, etc.",0.0161,Target Source - Excluded from Features
+Outcomes,Outcome Subtype,Additional outcome information,Categorical,Outcome categories,53.9662,Excluded - Not Used / Potential Leakage
+Outcomes,Animal Type,Species or animal category,Categorical,"Dog, Cat, Bird, Livestock, Other",0.0,Excluded - Not Used / Potential Leakage
+Outcomes,Sex upon Outcome,Sex and reproductive status at outcome,Categorical,Sex and reproductive status,0.0008,Excluded - Not Used / Potential Leakage
+Outcomes,Age upon Outcome,Animal age at outcome,Text,"Days, weeks, months, years",0.004,Excluded - Not Used / Potential Leakage
+Outcomes,Breed,Recorded animal breed,Categorical,Breed categories,0.0,Excluded - Not Used / Potential Leakage
+Outcomes,Color,Recorded animal color,Categorical,Color categories,0.0,Excluded - Not Used / Potential Leakage

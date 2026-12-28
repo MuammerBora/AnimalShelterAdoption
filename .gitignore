@@ -1,14 +1,9 @@
-# raw data is not redistributed (see README for download instructions)
-data/raw/*.csv
-
-# Python / Jupyter
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .venv/
 venv/
-
-# OS / editor
+models/
+.vscode/
 .DS_Store
 Thumbs.db
-.vscode/

@@ -1,0 +1,10 @@
+Variable,Reason
+Outcome Type,Target Leakage
+Outcome Subtype,Target Leakage
+Outcome DateTime,Future Information
+Age upon Outcome,Future Information
+Length of Stay,Future Information
+Next Intake,Future Information
+Name,Raw Text / Potential Leakage
+Found Location,Location Information
+Animal ID,Identifier - Grouping Only

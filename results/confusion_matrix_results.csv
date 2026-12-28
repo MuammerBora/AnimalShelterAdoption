@@ -1,0 +1,6 @@
+Model,True_Negative,False_Positive,False_Negative,True_Positive,Total_Errors
+Random Forest,9591,3918,2704,8376,6622
+Extra Trees,9355,4154,3045,8035,7199
+Logistic Regression,8750,4759,3442,7638,8201
+Gaussian Naive Bayes,4503,9006,990,10090,9996
+DummyClassifier,13509,0,11080,0,11080

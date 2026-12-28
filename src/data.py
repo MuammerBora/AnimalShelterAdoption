@@ -7,7 +7,7 @@ Decision Tree are trained on exactly the same rows and features.
 
 Usage:
     from src.data import build_dataset, FEATURES
-    df = build_dataset()           # her satır = bir ziyaret
+    df = build_dataset()           # one row per visit
     X, y, groups = df[FEATURES], df["adopted"], df["animal_id"]
 """
 
@@ -17,18 +17,18 @@ import numpy as np
 import pandas as pd
 
 # ---------------------------------------------------------------------------
-# Dosya yolları ve sabitler
+# Paths and constants
 # ---------------------------------------------------------------------------
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 RAW_DIR = PROJECT_ROOT / "data" / "raw"
 INTAKES_CSV = RAW_DIR / "Austin_Animal_Center_Intakes.csv"
 OUTCOMES_CSV = RAW_DIR / "Austin_Animal_Center_Outcomes.csv"
 
-DATETIME_FORMAT = "%m/%d/%Y %I:%M:%S %p"   # örn. 01/03/2019 04:19:00 PM
-POSITIVE_OUTCOMES = ["Adoption", "Rto-Adopt"]  # hedef = 1
+DATETIME_FORMAT = "%m/%d/%Y %I:%M:%S %p"   # e.g. 01/03/2019 04:19:00 PM
+POSITIVE_OUTCOMES = ["Adoption", "Rto-Adopt"]  # target = 1
 RANDOM_STATE = 42
 
-# Model girdileri, türe göre (proposal: 5 + 7 + 3 = 15)
+# Model inputs by type (5 + 7 + 3 = 15)
 NUMERIC_FEATURES = ["age_days", "intake_year", "intake_month",
                     "intake_day", "intake_hour"]
 CATEGORICAL_FEATURES = ["animal_type", "breed", "primary_color",
@@ -42,7 +42,7 @@ GROUP = "animal_id"
 
 
 # ---------------------------------------------------------------------------
-# 1. Yükleme
+# 1. Loading
 # ---------------------------------------------------------------------------
 def load_raw():
     """Read both CSV files, drop exact duplicate rows, parse the timestamps."""
@@ -61,7 +61,7 @@ def load_raw():
 
 
 # ---------------------------------------------------------------------------
-# 2. Kronolojik eşleştirme: her girişe kendisinden sonraki ilk çıkış
+# 2. Match each intake with the first outcome after it
 # ---------------------------------------------------------------------------
 def match_visits(intakes, outcomes):
     """
@@ -89,7 +89,7 @@ def match_visits(intakes, outcomes):
 
 
 # ---------------------------------------------------------------------------
-# 3. Özellik üretimi (sadece giriş anında bilinen bilgiler)
+# 3. Features known at intake time
 # ---------------------------------------------------------------------------
 _AGE_UNIT_DAYS = {"day": 1, "week": 7, "month": 30.44, "year": 365.25}
 
@@ -114,14 +114,14 @@ def add_features(visits):
     df = pd.DataFrame(index=visits.index)
     df[GROUP] = visits["Animal ID"]
 
-    # sayısal
+    # numeric
     df["age_days"] = visits["Age upon Intake"].map(age_to_days)
     df["intake_year"] = visits["intake_dt"].dt.year
     df["intake_month"] = visits["intake_dt"].dt.month
     df["intake_day"] = visits["intake_dt"].dt.day
     df["intake_hour"] = visits["intake_dt"].dt.hour
 
-    # kategorik
+    # categorical
     df["animal_type"] = visits["Animal Type"]
     breed = visits["Breed"].str.replace(" Mix", "", regex=False)
     df["breed"] = breed.str.split("/").str[0].str.strip()
@@ -133,24 +133,24 @@ def add_features(visits):
                              ["Female", "Male"], default="Unknown")
     df["intake_dayofweek"] = visits["intake_dt"].dt.day_name()
 
-    # ikili (NaN = bilinmiyor, pipeline içinde doldurulur)
+    # binary (NaN = unknown, imputed in the pipeline)
     df["is_neutered"] = np.select(
         [sex.str.contains("Neutered|Spayed"), sex.str.contains("Intact")],
         [1.0, 0.0], default=np.nan)
     df["is_mixed_breed"] = visits["Breed"].str.contains("Mix|/", regex=True).astype(int)
-    # "*" ile başlayan isimleri barınak sonradan veriyor -> leakage riski.
-    # has_name = 1 sadece hayvan kendi ismiyle geldiyse.
+    # Names starting with "*" are given by the shelter (leakage risk).
+    # has_name = 1 only if the animal arrived with its own name.
     name = visits["Name"].fillna("")
     df["has_name"] = ((name != "") & ~name.str.startswith("*")).astype(int)
 
-    # hedef + asla girdi olmayacak sütun (sadece EDA için)
+    # target, and outcome_type for EDA only
     df["outcome_type"] = visits["Outcome Type"]
     df[TARGET] = visits["Outcome Type"].isin(POSITIVE_OUTCOMES).astype(int)
     return df
 
 
 # ---------------------------------------------------------------------------
-# 4. Hepsi bir arada
+# 4. Build the dataset
 # ---------------------------------------------------------------------------
 def build_dataset(verbose=True):
     """Return one row per shelter visit that has a known outcome."""
@@ -174,15 +174,15 @@ if __name__ == "__main__":
 
 
 # ---------------------------------------------------------------------------
-# 5. Ortak train/test ayrımı (iki model de AYNI test setini kullanır)
+# 5. Shared train/test split
 # ---------------------------------------------------------------------------
 def split_train_test(df):
     """
-    Hold out ~20% of the visits as the final test set.
-    StratifiedGroupKFold(5) -> first fold = test: every animal is entirely in
-    train or in test (grouped by Animal ID) and the class shares stay equal.
+    Hold out about 20% of the visits as the final test set.
+    The first fold of StratifiedGroupKFold(5) is the test set, so an animal
+    is never in both sets and the class shares stay equal.
     """
     from sklearn.model_selection import StratifiedGroupKFold
     sgkf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE)
-    train_idx, test_idx = next(sgkf.split(df, df[TARGET], groups=df[GROUP]))  # ilk fold = test
+    train_idx, test_idx = next(sgkf.split(df, df[TARGET], groups=df[GROUP]))
     return df.iloc[train_idx].reset_index(drop=True), df.iloc[test_idx].reset_index(drop=True)
