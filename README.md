@@ -7,7 +7,7 @@ Final project for Data Mining (FEE308), Fall 2026
 | Hayrunnisa Gökduman | 23040102066 | Notebook 3: L1 selection, Logistic Regression, Gaussian Naive Bayes, Random Forest, Extra Trees |
 | Muammer Bora Dalçık | 23040102037 | Notebooks 1, 2 and 4: EDA, mutual information selection, Decision Tree, k-NN, HistGradientBoosting, AdaBoost, comparison |
 
-Presentation video: (YouTube link will be added)
+Presentation video: https://youtu.be/krRE_H5Ik2A
 
 ## Question
 Can information known at shelter intake predict whether the visit ends in adoption? This is a binary classification task. The target is 1 for Adoption and Rto-Adopt and 0 for every other known outcome.
